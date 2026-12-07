@@ -106,6 +106,7 @@ case $(sed -n 's,^kver=\(.*\) extra=\(.*\),\1-gnu\2,p' \
    echo "$cbr$(echo $rel | sed -n 's,.*\(-gnu\),\1,p')" vs \
 	$(sed -n 's,^kver=\(.*\) extra=\(.*\),\1-gnu\2,p' \
 	   scripts/v$rel/deblob-$cbr) >&2
+   success=false
    continue;;
 esac &&
 
