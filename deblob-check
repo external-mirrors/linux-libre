@@ -1,6 +1,6 @@
 #! /bin/sh
 
-# deblob-check version 2026-12-13 r20085
+# deblob-check version 2026-12-13 r20088
 # Inspired in gNewSense's find-firmware script.
 # Written by Alexandre Oliva <lxoliva@fsfla.org>
 
@@ -8988,7 +8988,7 @@ set_except () {
   # when using non-NDA left-to-right regexps (python, perl), the
   # patterns above can override matches of those below.
 
-  blob "$blobseq"
+  blob "$blobseq"'[,]\?'
   # We leave out the initial and final letters of request_firmware so
   # that deblobbing turns them into r/*DEBLOBBED*/e, a syntax error.
   blobna 'equest_firmwar'
