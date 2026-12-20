@@ -6,6 +6,7 @@
 #        modified with 2026-11-17 r20040
 #        modified with 2026-11-24 r20048
 #        modified with 2026-11-24 r20058
+#        modified with 2026-12-13 r20088 (partial)
 # Inspired in gNewSense's find-firmware script.
 # Written by Alexandre Oliva <lxoliva@fsfla.org>
 
@@ -8808,6 +8809,16 @@ set_except () {
 
     # New in 7.3.6.
     accept '[\t][\t]ret[ ]=[ ]request_firmware[(][&]fw[,][ ]fw_name[,][ ][&]slave->dev[)]' drivers/soundwire/debugfs.c
+
+    # New in 7.4-rc, 7.3.10.
+    # These suffixes are not worth bothering with, /*(DEBLOBBED)*/
+    # won't pass the strends ".bin" test anyway.
+    accept '[\t]*suffix[ ]=[ ]["]_[pl]\.bin["]' drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c
+    accept '[\t]if[ ][(][!]strends[(]fname[,][ ]["]\.bin["][)][)]' drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c
+    accept '[\t]base[ ]=[ ]strlen[(]fname[)][ ]-[ ]strlen[(]["]\.bin["][)]' drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c
+    blobname 'amdgpu[/]vcn_5_3_0_[lp]\.bin' drivers/gpu/drm/amd/amdgpu/amdgpu_vcn.c
+    accept '[\t]dev_info[(]adev->dev[,][ ]["]PSP[ ]firmware:[ ]' drivers/gpu/drm/amd/amdgpu/psp_v15_0.c
+    blobname 'amdgpu[/]dcn_4_2_dmcub_[lp]\.bin' drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.h
 
     # Add new patterns above.
     ;;
